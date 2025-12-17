@@ -1,0 +1,41 @@
+{
+  "name": "phos.peginsurance.eth",
+  "version": "1.0.0",
+  "upstreamVersion": "0.2.0",
+  "upstreamRepo": "Hydepwns/phos",
+  "shortDescription": "Universal log colorizer and aggregator",
+  "description": "Aggregates and colorizes logs from all DAppNode packages in a unified web interface. Supports 15 Ethereum clients (Lighthouse, Geth, Prysm, Lodestar, Teku, Nimbus, Grandine, Nethermind, Besu, Erigon, Reth, and more) plus 84 other programs including Docker, kubectl, systemd, nginx, and development tools. Features 13 color themes including Dracula, Nord, Catppuccin, and Gruvbox.",
+  "type": "service",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "mainService": "phos",
+  "author": "DROO <droo@axol.io> (https://github.com/Hydepwns)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hydepwns/DAppNodePackage-phos"
+  },
+  "bugs": {
+    "url": "https://github.com/Hydepwns/phos/issues"
+  },
+  "categories": ["Developer tools", "Monitoring"],
+  "keywords": ["logs", "colorizer", "ethereum", "monitoring", "aggregator"],
+  "links": {
+    "ui": "http://phos.dappnode:8080",
+    "homepage": "https://github.com/Hydepwns/phos"
+  },
+  "exposable": [
+    {
+      "name": "Log Viewer",
+      "description": "Colorized log aggregation web UI",
+      "serviceName": "phos",
+      "port": 8080
+    }
+  ],
+  "warnings": {
+    "onInstall": "This package requires read-only access to the Docker socket to view logs from other containers. It cannot modify or control containers."
+  },
+  "style": {
+    "featuredBackground": "linear-gradient(67deg, #BD93F9 0%, #44475a 100%)",
+    "featuredColor": "#f8f8f2"
+  }
+}

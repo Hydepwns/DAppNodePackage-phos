@@ -1,0 +1,54 @@
+version: "2"
+fields:
+  - id: PHOS_THEME
+    target:
+      type: environment
+      name: PHOS_THEME
+      service: phos
+    title: Color Theme
+    description: Select the color theme for log colorization
+    enum:
+      - "default-dark"
+      - "dracula"
+      - "nord"
+      - "catppuccin"
+      - "gruvbox"
+      - "monokai"
+      - "solarized"
+      - "synthwave84"
+      - "tokyo-night"
+      - "horizon"
+      - "matrix"
+      - "phosphor"
+      - "high-contrast"
+    required: true
+
+  - id: PHOS_MAX_LINES
+    target:
+      type: environment
+      name: PHOS_MAX_LINES
+      service: phos
+    title: Max Log Lines
+    description: Maximum number of log lines to keep in memory per container
+    pattern: "^[0-9]+$"
+    patternErrorMessage: Must be a number
+    required: false
+
+  - id: PHOS_ALERT_WEBHOOK
+    target:
+      type: environment
+      name: PHOS_ALERT_WEBHOOK
+      service: phos
+    title: Alert Webhook URL
+    description: Discord or Telegram webhook URL for alerts (optional)
+    secret: true
+    required: false
+
+  - id: PHOS_ALERT_CONDITIONS
+    target:
+      type: environment
+      name: PHOS_ALERT_CONDITIONS
+      service: phos
+    title: Alert Conditions
+    description: "Comma-separated alert triggers: error, error-threshold:N, peer-drop:N, sync-stall"
+    required: false
