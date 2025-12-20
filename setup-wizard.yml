@@ -1,12 +1,27 @@
 version: "2"
 fields:
+  - id: PHOS_CONTAINER_FILTER
+    target:
+      type: environment
+      name: PHOS_CONTAINER_FILTER
+      service: phos
+    title: Container Filter
+    description: |
+      Glob pattern to filter which packages to monitor.
+      Examples:
+        *.dappnode.eth      All packages (default)
+        *geth*              Geth execution clients
+        *lighthouse*        Lighthouse consensus clients
+        *prysm*,*teku*      Multiple clients (comma-separated)
+    required: true
+
   - id: PHOS_THEME
     target:
       type: environment
       name: PHOS_THEME
       service: phos
     title: Color Theme
-    description: Select the color theme for log colorization
+    description: Visual theme for log colorization
     enum:
       - "default-dark"
       - "dracula"
@@ -29,7 +44,11 @@ fields:
       name: PHOS_MAX_LINES
       service: phos
     title: Max Log Lines
-    description: Maximum number of log lines to keep in memory per container
+    description: |
+      Lines to keep per container. Recommendations:
+        5000   Low memory systems
+        10000  Default, good balance
+        50000  Debugging intermittent issues
     pattern: "^[0-9]+$"
     patternErrorMessage: Must be a number
     required: false
@@ -50,5 +69,23 @@ fields:
       name: PHOS_ALERT_CONDITIONS
       service: phos
     title: Alert Conditions
-    description: "Comma-separated alert triggers: error, error-threshold:N, peer-drop:N, sync-stall"
+    description: |
+      Comma-separated triggers for webhook alerts.
+
+      Built-in:
+        error              Any error/fatal/panic
+        error-threshold:N  Alert after N errors
+        peer-drop:N        Peers dropped below N
+        sync-stall         Sync progress stopped
+
+      Custom regex patterns:
+        pattern:reorg                Chain reorganization
+        pattern:missed.*head         Missed head vote
+        pattern:attestable_delay     Late block (>4s = missed)
+        pattern:optimistic           EL not synced
+        pattern:MissingBeaconBlock   DB corruption
+        pattern:deadline|timeout     RPC timeouts
+        pattern:slashing             Slashing event
+
+      Default: error,peer-drop:10,sync-stall,pattern:reorg,pattern:slashing
     required: false

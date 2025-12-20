@@ -1,10 +1,10 @@
 {
-  "name": "phos.peginsurance.eth",
-  "version": "1.0.0",
+  "name": "phos.public.dappnode.eth",
+  "version": "1.0.1",
   "upstreamVersion": "0.4.0",
   "upstreamRepo": "Hydepwns/phos",
-  "shortDescription": "Universal log colorizer and aggregator",
-  "description": "Aggregates and colorizes logs from all DAppNode packages in a unified web interface. Supports 15 Ethereum clients (Lighthouse, Geth, Prysm, Lodestar, Teku, Nimbus, Grandine, Nethermind, Besu, Erigon, Reth, and more) plus 84 other programs including Docker, kubectl, systemd, nginx, and development tools. Features 13 color themes including Dracula, Nord, Catppuccin, and Gruvbox.",
+  "shortDescription": "Log colorizer with smart validator alerts",
+  "description": "Aggregates and colorizes logs from all DAppNode packages. Pre-configured to detect errors, peer drops, sync stalls, reorgs, and slashing - just add a webhook URL to get alerts. Supports 15 Ethereum clients (Lighthouse, Geth, Prysm, Teku, Nimbus, Lodestar, Nethermind, Besu, Erigon, Reth, and more). Features 13 color themes including Dracula, Nord, and Catppuccin.",
   "type": "service",
   "architectures": ["linux/amd64", "linux/arm64"],
   "mainService": "phos",
@@ -32,7 +32,7 @@
     }
   ],
   "warnings": {
-    "onInstall": "This package connects to DAPPMANAGER via WAMP to aggregate logs from all DAppNode packages."
+    "onInstall": "UI: http://phos.dappnode:8080\n\nSMART DEFAULTS ENABLED:\nAlerts pre-configured for: errors, peer-drop (<10), sync-stall, reorgs, slashing\n\nTO GET ALERTS: Just add a Discord/Telegram webhook URL in settings. That's it!\n\nADDITIONAL PATTERNS YOU CAN ADD:\n  pattern:missed.*head         Missed head vote (~2% normal)\n  pattern:attestable_delay     Late block (>4s = missed)\n  pattern:optimistic           EL not synced\n  pattern:MissingBeaconBlock   DB corruption\n  pattern:deadline|timeout     RPC timeouts\n\nFILTER BY CLIENT: *geth*, *lighthouse*, *prysm*, *teku*, *nimbus*, *lodestar*\nMEMORY: 5000 (low) | 10000 (default) | 50000 (debug)"
   },
   "style": {
     "featuredBackground": "linear-gradient(67deg, #BD93F9 0%, #44475a 100%)",
