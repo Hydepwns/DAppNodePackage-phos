@@ -5,18 +5,18 @@ services:
       context: build
       args:
         UPSTREAM_VERSION: 0.4.0
-    image: phos.phos.public.dappnode.eth:1.0.1
+    image: phos.phos.public.dappnode.eth:1.0.2
     restart: unless-stopped
     environment:
       PHOS_BACKEND: dappnode
       PHOS_THEME: default-dark
-      PHOS_PORT: "8080"
+      PHOS_PORT: "8180"
       PHOS_CONTAINER_FILTER: "*.dappnode.eth"
       PHOS_MAX_LINES: "10000"
       PHOS_ALERT_WEBHOOK: ""
-      PHOS_ALERT_CONDITIONS: "error,peer-drop:10,sync-stall,pattern:reorg,pattern:slashing"
+      PHOS_ALERT_CONDITIONS: error,peer-drop:10,sync-stall,pattern:reorg,pattern:slashing
     ports:
-      - 8080:8080/tcp
+      - 8180:8180/tcp
     networks:
       - dncore_network
 networks:

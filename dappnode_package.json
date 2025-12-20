@@ -1,6 +1,6 @@
 {
   "name": "phos.public.dappnode.eth",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "upstreamVersion": "0.4.0",
   "upstreamRepo": "Hydepwns/phos",
   "shortDescription": "Log colorizer with smart validator alerts",
@@ -20,7 +20,7 @@
   "categories": ["Developer tools", "Monitoring"],
   "keywords": ["logs", "colorizer", "ethereum", "monitoring", "aggregator"],
   "links": {
-    "ui": "http://phos.dappnode:8080",
+    "ui": "http://phos.dappnode:8180",
     "homepage": "https://github.com/Hydepwns/phos"
   },
   "exposable": [
@@ -28,11 +28,11 @@
       "name": "Log Viewer",
       "description": "Colorized log aggregation web UI",
       "serviceName": "phos",
-      "port": 8080
+      "port": 8180
     }
   ],
   "warnings": {
-    "onInstall": "UI: http://phos.dappnode:8080\n\nSMART DEFAULTS ENABLED:\nAlerts pre-configured for: errors, peer-drop (<10), sync-stall, reorgs, slashing\n\nTO GET ALERTS: Just add a Discord/Telegram webhook URL in settings. That's it!\n\nADDITIONAL PATTERNS YOU CAN ADD:\n  pattern:missed.*head         Missed head vote (~2% normal)\n  pattern:attestable_delay     Late block (>4s = missed)\n  pattern:optimistic           EL not synced\n  pattern:MissingBeaconBlock   DB corruption\n  pattern:deadline|timeout     RPC timeouts\n\nFILTER BY CLIENT: *geth*, *lighthouse*, *prysm*, *teku*, *nimbus*, *lodestar*\nMEMORY: 5000 (low) | 10000 (default) | 50000 (debug)"
+    "onInstall": "UI: http://phos.dappnode:8180\n\nSMART DEFAULTS ENABLED:\nAlerts pre-configured for: errors, peer-drop (<10), sync-stall, reorgs, slashing\n\nTO GET ALERTS: Just add a Discord/Telegram webhook URL in settings. That's it!\n\nADDITIONAL PATTERNS YOU CAN ADD:\n  pattern:missed.*head         Missed head vote (~2% normal)\n  pattern:attestable_delay     Late block (>4s = missed)\n  pattern:optimistic           EL not synced\n  pattern:MissingBeaconBlock   DB corruption\n  pattern:deadline|timeout     RPC timeouts\n\nFILTER BY CLIENT: *geth*, *lighthouse*, *prysm*, *teku*, *nimbus*, *lodestar*\nMEMORY: 5000 (low) | 10000 (default) | 50000 (debug)"
   },
   "style": {
     "featuredBackground": "linear-gradient(67deg, #BD93F9 0%, #44475a 100%)",
