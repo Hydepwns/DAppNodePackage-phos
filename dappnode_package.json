@@ -1,7 +1,7 @@
 {
   "name": "phos.peginsurance.eth",
   "version": "1.0.0",
-  "upstreamVersion": "0.2.0",
+  "upstreamVersion": "0.3.0",
   "upstreamRepo": "Hydepwns/phos",
   "shortDescription": "Universal log colorizer and aggregator",
   "description": "Aggregates and colorizes logs from all DAppNode packages in a unified web interface. Supports 15 Ethereum clients (Lighthouse, Geth, Prysm, Lodestar, Teku, Nimbus, Grandine, Nethermind, Besu, Erigon, Reth, and more) plus 84 other programs including Docker, kubectl, systemd, nginx, and development tools. Features 13 color themes including Dracula, Nord, Catppuccin, and Gruvbox.",
