@@ -1,2 +1,12 @@
 *.log
 .DS_Store
+.claude/
+
+# DAppNode SDK build artifacts
+build_*/
+phos_*/
+*.tar.gz
+*.txz
+
+# Release artifacts (keep releases.json for tracking)
+!releases.json

@@ -1,0 +1,31 @@
+{
+  "1.0.0": {
+    "hash": "/ipfs/QmRP55N6aQE8eqimGeGs7zbnF7uhRKdv6BJbb9UErVWCuR",
+    "uploadedTo": {
+      "http://localhost:5001": "Sat, 20 Dec 2025 20:19:37 GMT"
+    },
+    "link": "https://dappnode.github.io/sdk-publish/?r=phos.public.dappnode.eth&v=1.0.0&h=%2Fipfs%2FQmRP55N6aQE8eqimGeGs7zbnF7uhRKdv6BJbb9UErVWCuR&d=0x6Bd36310CeC97dCB2499faFE285B48a6f8D0Fd13"
+  },
+  "1.0.1": {
+    "hash": "/ipfs/Qmd4RSu6NuG39NGgBU6QLvzQ5659RmFnHxutHW9SLGHK39",
+    "uploadedTo": {
+      "http://localhost:5001": "Sat, 20 Dec 2025 21:40:57 GMT"
+    },
+    "link": "https://dappnode.github.io/sdk-publish/?r=phos.public.dappnode.eth&v=1.0.1&h=%2Fipfs%2FQmd4RSu6NuG39NGgBU6QLvzQ5659RmFnHxutHW9SLGHK39"
+  },
+  "1.0.2": {
+    "hash": "/ipfs/QmVBZjbH1HKuALHwRV3vQHRVawCdXcPGiuCP4BFghs2DT8",
+    "uploadedTo": {
+      "http://localhost:5001": "Sat, 20 Dec 2025 22:45:24 GMT"
+    },
+    "link": "https://dappnode.github.io/sdk-publish/?r=phos.public.dappnode.eth&v=1.0.2&h=%2Fipfs%2FQmVBZjbH1HKuALHwRV3vQHRVawCdXcPGiuCP4BFghs2DT8"
+  },
+  "1.0.3": {
+    "hash": "/ipfs/QmPg7KRsPw32qTAAvL8opHEiQdabA13XRXS2TusuPL39xG",
+    "uploadedTo": {
+      "DAppNode": "Sun, 21 Dec 2025"
+    },
+    "txHash": "0xbd523bc8dc735cf1e27367d832d41ced9be5b772d91f2de4e27d38a6e3cdfeac",
+    "note": "DNS fix: added dns: 172.33.1.2 to docker-compose.yml"
+  }
+}
