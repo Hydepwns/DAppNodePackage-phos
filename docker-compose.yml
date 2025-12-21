@@ -5,8 +5,9 @@ services:
       context: build
       args:
         UPSTREAM_VERSION: 0.4.0
-    image: phos.phos.public.dappnode.eth:1.0.2
+    image: phos.phos.public.dappnode.eth:1.0.3
     restart: unless-stopped
+    dns: 172.33.1.2
     environment:
       PHOS_BACKEND: dappnode
       PHOS_THEME: default-dark

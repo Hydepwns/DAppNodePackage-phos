@@ -1,6 +1,6 @@
 {
   "name": "phos.public.dappnode.eth",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "upstreamVersion": "0.4.0",
   "upstreamRepo": "Hydepwns/phos",
   "shortDescription": "Log colorizer with smart validator alerts",
