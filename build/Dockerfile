@@ -7,7 +7,7 @@ RUN apk add --no-cache musl-dev git pkgconfig openssl-dev
 WORKDIR /app
 
 # Clone phos repo (try tagged version first, fall back to main)
-ARG UPSTREAM_VERSION=0.3.0
+ARG UPSTREAM_VERSION=0.4.0
 RUN git clone --depth 1 --branch v${UPSTREAM_VERSION} https://github.com/Hydepwns/phos.git . || \
     git clone --depth 1 https://github.com/Hydepwns/phos.git .
 
@@ -29,6 +29,6 @@ RUN apk add --no-cache ca-certificates
 COPY --from=builder /app/target/release/phos-aggregator /usr/local/bin/phos-aggregator
 
 # Expose web UI port
-EXPOSE 8080
+EXPOSE 8180
 
 ENTRYPOINT ["/usr/local/bin/phos-aggregator"]

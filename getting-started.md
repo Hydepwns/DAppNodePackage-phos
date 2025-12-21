@@ -4,7 +4,7 @@ phos aggregates and colorizes logs from all your DAppNode packages in one place.
 
 ## Quick Start
 
-1. Open the phos UI at [http://phos.dappnode:8080](http://phos.dappnode:8080)
+1. Open the phos UI at [http://phos.dappnode:8180](http://phos.dappnode:8180)
 2. Select a container from the dropdown
 3. Watch colorized logs stream in real-time
 
