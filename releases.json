@@ -27,5 +27,12 @@
     },
     "txHash": "0xbd523bc8dc735cf1e27367d832d41ced9be5b772d91f2de4e27d38a6e3cdfeac",
     "note": "DNS fix: added dns: 172.33.1.2 to docker-compose.yml"
+  },
+  "1.0.4": {
+    "hash": "/ipfs/QmcvngAnfjMwWXh75dKYJiFEG3XSpp3Ucu7DU8nLzbKgVA",
+    "uploadedTo": {
+      "http://localhost:5001": "Sun, 21 Dec 2025 01:37:54 GMT"
+    },
+    "link": "https://dappnode.github.io/sdk-publish/?r=phos.public.dappnode.eth&v=1.0.4&h=%2Fipfs%2FQmcvngAnfjMwWXh75dKYJiFEG3XSpp3Ucu7DU8nLzbKgVA"
   }
 }

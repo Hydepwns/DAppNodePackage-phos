@@ -17,7 +17,7 @@ No configuration needed for basic protection. Just add a webhook to get notified
 This package uses **WAMP** to communicate with DAPPMANAGER instead of binding the Docker socket directly.
 
 How it works:
-- Connects to `ws://wamp.dappnode:8080/ws` (DAppNode's WAMP router)
+- Connects to `ws://my.wamp.dnp.dappnode.eth:8080/ws` (DAppNode's WAMP router)
 - Calls `listPackages.dappmanager.dnp.dappnode.eth` to discover running packages
 - Calls `logPackage.dappmanager.dnp.dappnode.eth` to stream container logs
 - No Docker socket mount required (more secure)
@@ -75,6 +75,54 @@ This is already set for you. Just add a webhook URL to start receiving alerts.
 |--------|-------|
 | `*geth*`, `*nethermind*`, `*besu*`, `*erigon*`, `*reth*` | Execution |
 | `*lighthouse*`, `*prysm*`, `*teku*`, `*nimbus*`, `*lodestar*` | Consensus |
+
+## Build Troubleshooting
+
+### 0-byte amd64 .txz files
+
+The DAppNode SDK's buildx export sometimes produces 0-byte amd64 images. Workaround:
+
+```bash
+# 1. Build normally (arm64 will succeed, amd64 will be 0 bytes)
+npx @dappnode/dappnodesdk build --provider http://localhost:5001
+
+# 2. Manually export the amd64 image from local Docker
+docker tag phos-amd64-export:1.0.4 phos.phos.public.dappnode.eth:1.0.4
+docker save phos.phos.public.dappnode.eth:1.0.4 | xz > build_phos.public.dappnode.eth_1.0.4/phos.public.dappnode.eth_1.0.4_linux-amd64.txz
+
+# 3. Upload to IPFS manually (SDK publish triggers rebuild)
+curl -X POST \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/avatar.png" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/dappnode_package.json" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/docker-compose.yml" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/getting-started.md" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/phos.public.dappnode.eth_1.0.4_linux-amd64.txz" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/phos.public.dappnode.eth_1.0.4_linux-arm64.txz" \
+  -F "file=@build_phos.public.dappnode.eth_1.0.4/setup-wizard.json" \
+  "http://localhost:5001/api/v0/add?recursive=true&wrap-with-directory=true"
+```
+
+The last line of output contains the release hash.
+
+### Publishing to Registry
+
+**Option A: DAppNode SDK UI**
+1. Go to `http://my.dappnode/sdk/publish/phos.public.dappnode.eth`
+2. Enter IPFS hash, connect wallet, sign transaction
+
+**Option B: Copy to DAppNode IPFS first**
+```bash
+# SCP to DAppNode
+scp -r build_phos.public.dappnode.eth_1.0.4 dappnode@<YOUR_DAPPNODE>:~/tmp/
+
+# SSH in and add to IPFS
+ssh dappnode@<YOUR_DAPPNODE>
+mkdir -p ~/tmp/release && mv ~/tmp/*.txz ~/tmp/*.json ~/tmp/*.yml ~/tmp/*.png ~/tmp/*.md ~/tmp/release/
+docker cp ~/tmp/release DAppNodeCore-ipfs.dnp.dappnode.eth:/tmp/
+docker exec DAppNodeCore-ipfs.dnp.dappnode.eth ipfs add -r -w /tmp/release
+```
+
+**Test install:** `http://my.dappnode/installer/public/%2Fipfs%2F<HASH>`
 
 ## Links
 

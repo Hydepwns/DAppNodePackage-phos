@@ -4,12 +4,13 @@ services:
     build:
       context: build
       args:
-        UPSTREAM_VERSION: 0.4.0
-    image: phos.phos.public.dappnode.eth:1.0.4
+        UPSTREAM_VERSION: 0.4.1
+    image: phos.phos.public.dappnode.eth:1.0.5
     restart: unless-stopped
     dns: 172.33.1.2
     environment:
       PHOS_BACKEND: dappnode
+      PHOS_WAMP_URL: "ws://my.wamp.dnp.dappnode.eth:8080/ws"
       PHOS_THEME: default-dark
       PHOS_PORT: "8180"
       PHOS_CONTAINER_FILTER: "*.dappnode.eth"
