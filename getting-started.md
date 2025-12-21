@@ -11,7 +11,7 @@ phos aggregates and colorizes logs from all your DAppNode packages in one place.
 ## Features
 
 - **Auto-detection**: Automatically detects Ethereum clients and other programs
-- **DAppNode Integration**: Connects via WAMP to DAPPMANAGER (no Docker socket required)
+- **DAppNode Integration**: Connects to dappmanager via Socket.IO API
 - **15 Ethereum clients**: Lighthouse, Geth, Prysm, Lodestar, Teku, Nimbus, and more
 - **84+ programs**: Docker, kubectl, systemd, nginx, cargo, npm, and many others
 - **13 themes**: Dracula, Nord, Catppuccin, Gruvbox, Tokyo Night, and more
@@ -31,10 +31,11 @@ You can change the theme and alert settings in the DAppNode package config.
 
 ## Architecture
 
-This package uses DAppNode's WAMP protocol to communicate with DAPPMANAGER for retrieving container logs. This approach:
-- Does not require Docker socket access
-- Works within DAppNode's security model
-- Automatically discovers all DAppNode packages
+This package connects to DAppNode's dappmanager via Socket.IO API to access container logs. This provides:
+- Native integration with DAppNode's security model
+- Real-time log streaming via WebSocket
+- Automatic discovery of all DAppNode packages
+- No special permissions required
 
 ## Links
 

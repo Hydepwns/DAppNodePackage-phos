@@ -14,12 +14,12 @@ No configuration needed for basic protection. Just add a webhook to get notified
 
 ## DAppNode Integration
 
-This package uses **WAMP** to communicate with DAPPMANAGER instead of binding the Docker socket directly.
+This package uses **Socket.IO** to communicate with DAPPMANAGER instead of binding the Docker socket directly.
 
 How it works:
-- Connects to `ws://my.wamp.dnp.dappnode.eth:8080/ws` (DAppNode's WAMP router)
-- Calls `listPackages.dappmanager.dnp.dappnode.eth` to discover running packages
-- Calls `logPackage.dappmanager.dnp.dappnode.eth` to stream container logs
+- Connects to `http://my.dappnode:80` via Socket.IO
+- Emits RPC calls: `packagesGet` to discover running packages
+- Emits RPC calls: `packageLog` to fetch container logs
 - No Docker socket mount required (more secure)
 
 The backend is set via `PHOS_BACKEND=dappnode` (hardcoded in this package).

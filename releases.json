@@ -34,5 +34,11 @@
       "http://localhost:5001": "Sun, 21 Dec 2025 01:37:54 GMT"
     },
     "link": "https://dappnode.github.io/sdk-publish/?r=phos.public.dappnode.eth&v=1.0.4&h=%2Fipfs%2FQmcvngAnfjMwWXh75dKYJiFEG3XSpp3Ucu7DU8nLzbKgVA"
+  },
+  "1.0.6": {
+    "hash": "/ipfs/QmVNqFzcdnXPX1FA5QJPXvzTZ6SJutvF2J19wZm17p1i2f",
+    "uploadedTo": {
+      "http://localhost:5001": "Sun, 21 Dec 2025 17:04:24 GMT"
+    }
   }
 }
