@@ -14,15 +14,15 @@ No configuration needed for basic protection. Just add a webhook to get notified
 
 ## DAppNode Integration
 
-This package uses **Socket.IO** to communicate with DAPPMANAGER instead of binding the Docker socket directly.
+This package uses **Docker backend** for reliable log streaming.
 
 How it works:
-- Connects to `http://my.dappnode:80` via Socket.IO
-- Emits RPC calls: `packagesGet` to discover running packages
-- Emits RPC calls: `packageLog` to fetch container logs
-- No Docker socket mount required (more secure)
+- Mounts Docker socket to access container logs directly
+- Lists containers matching `*.dappnode.eth` pattern
+- Streams logs in real-time via WebSocket
+- Automatic program detection (Lighthouse, Geth, Prysm, etc.)
 
-The backend is set via `PHOS_BACKEND=dappnode` (hardcoded in this package).
+The backend is set via `PHOS_BACKEND=docker` (hardcoded in this package).
 
 ## Configuration
 

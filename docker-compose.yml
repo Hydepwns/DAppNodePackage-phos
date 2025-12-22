@@ -4,13 +4,14 @@ services:
     build:
       context: build
       args:
-        UPSTREAM_VERSION: 0.4.3
+        UPSTREAM_VERSION: 0.4.7
     image: phos.phos.public.dappnode.eth:1.0.5
     restart: unless-stopped
     dns: 172.33.1.2
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      PHOS_BACKEND: dappnode
-      PHOS_DAPPNODE_URL: "http://my.dappnode:80"
+      PHOS_BACKEND: docker
       PHOS_THEME: default-dark
       PHOS_PORT: "8180"
       PHOS_CONTAINER_FILTER: "*.dappnode.eth"

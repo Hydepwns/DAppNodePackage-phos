@@ -1,7 +1,7 @@
 {
   "name": "phos.public.dappnode.eth",
   "version": "1.0.5",
-  "upstreamVersion": "0.4.3",
+  "upstreamVersion": "0.4.7",
   "upstreamRepo": "Hydepwns/phos",
   "shortDescription": "Log colorizer with smart validator alerts",
   "description": "Aggregates and colorizes logs from all DAppNode packages. Pre-configured to detect errors, peer drops, sync stalls, reorgs, and slashing - just add a webhook URL to get alerts. Supports 15 Ethereum clients (Lighthouse, Geth, Prysm, Teku, Nimbus, Lodestar, Nethermind, Besu, Erigon, Reth, and more). Features 13 color themes including Dracula, Nord, and Catppuccin.",
